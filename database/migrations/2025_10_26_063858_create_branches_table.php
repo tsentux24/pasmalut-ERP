@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('branch_code',20)->unique()->nullable();
             $table->string('branch_name',100);
             $table->string('address',250);
-            $table->string('city',100);
-            $table->string('province',100);
+            $table->char('province_id',2);
+            $table->char('regency_id',4);
             $table->string('phone',15);
             $table->string('email',100);
             $table->string('manager_name',100);

@@ -124,7 +124,7 @@
                                     <td>{{ ($branches->currentPage() -1) * $branches->perPage()+$loop->iteration }}</td>
                                     <td>{{ $itembranches->branch_code }}</td>
                                     <td>{{ $itembranches->branch_name }}</td>
-                                    <td>{{ $itembranches->address }},{{ $itembranches->city }},{{ $itembranches->province }}</td>
+                                    <td>{{ $itembranches->address }},{{ $itembranches->regency_id }},{{ $itembranches->province_id }}</td>
                                     <td>{{ $itembranches->phone }}</td>
                                     <td>{{ $itembranches->email }}</td>
                                     <td>{{ $itembranches->manager_name}}</td>
@@ -132,7 +132,18 @@
                                     <td><span class="status-active">Active</span></td>
                                     <td>
                                         <div class="action-buttons">
-                                            <button class="btn-edit" data-id="1" data-kode="TTE01" data-nama="Aquafrost" data-alamat="Ternate" data-status="Active">
+                                            <button class="btn-edit"
+                                            data-id="{{ $itembranches->id }}"
+                                            data-branch_code="{{ $itembranches->branch_code }}"
+                                            data-branch_name="{{ $itembranches->branch_name }}"
+                                            data-branch_address="{{ $itembranches->address }}"
+                                            data-branch_city="{{ $itembranches->regency_id }}"
+                                            data-branch_province="{{ $itembranches->province_id }}"
+                                            data-branch_phone="{{ $itembranches->phone }}"
+                                            data-branch_email="{{ $itembranches->email }}"
+                                            data-branch_manager_name="{{ $itembranches->manager_name }}"
+                                            data-branch_manager_contact="{{ $itembranches->manager_contact }}"
+                                            data-status="{{ $itembranches->status }}">
                                                 <i class="bi bi-pencil"></i> Edit
                                             </button>
                                             <button class="btn-delete" data-id="1" data-nama="Aquafrost">
@@ -169,20 +180,39 @@
                         <input type="hidden" id="outletId" name="id">
                         <div class="row mb-3">
                             <div class="col-md-6">
-                                <label for="kodeOutlet" class="form-label required">Kode Outlet</label>
-                                <input type="text" class="form-control" id="kodeOutlet" name="kode_outlet" required>
-                                <div class="invalid-feedback">Kode outlet harus diisi</div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="namaOutlet" class="form-label required">Nama Outlet</label>
-                                <input type="text" class="form-control" id="namaOutlet" name="nama_outlet" required>
+                                <label for="branch_name" class="form-label required">Nama Outlet</label>
+                                <input type="text" class="form-control" id="branch_name" name="branch_name" required>
                                 <div class="invalid-feedback">Nama outlet harus diisi</div>
                             </div>
                         </div>
                         <div class="mb-3">
                             <label for="alamatOutlet" class="form-label required">Alamat</label>
-                            <textarea class="form-control" id="alamatOutlet" name="alamat" rows="3" required></textarea>
+                            <textarea class="form-control" id="branch_address" name="branch_address" rows="3" required></textarea>
                             <div class="invalid-feedback">Alamat outlet harus diisi</div>
+                        </div>
+                         <div class="mb-3">
+                            <label for="Provinsi" class="form-label required">Provinsi</label>
+                            <select class="form-control" id="provinsi" name="provinsi" required>
+                                <option value="">Pilih Provinsi</option>
+
+                            </select>
+                            <div class="invalid-feedback">provinsi harus diisi</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branch_city" class="form-label required">Kota</label>
+                            <select class="form-control" id="branch_city" name="branch_city" rows="3" required>
+                                <option value="">Pilih Kota</option>
+
+                            </select>
+                            <div class="invalid-feedback">Alamat Kota harus diisi</div>
+                        </div>
+                         <div class="mb-3">
+                            <label for="branch_city" class="form-label required">Kelurahan</label>
+                            <select class="form-control" id="kelurahan" name="kelurahan"  required>
+                                <option value="">Pilih Kelurahan</option>
+
+                            </select>
+                            <div class="invalid-feedback">Alamat kelurahan harus diisi</div>
                         </div>
                          <div class="mb-3">
                             <label for="managername" class="form-label required">Nama Manager</label>
@@ -263,19 +293,19 @@
                 $('#outletModalLabel').text('Edit Data Outlet');
 
                 // Ambil data dari atribut data-*
-                const id = $(this).data('id');
-                const kode = $(this).data('kode');
-                const nama = $(this).data('nama');
-                const alamat = $(this).data('alamat');
-                const nama_manager=$(this).data('manager_name');
-                const status = $(this).data('status');
+                const outletData={
+                    id:$(this).data('id'),
+                    branch_code:$(this).data('branch_code'),
+                    branch_name:$(this).data('branch_name'),
+                    branch_address:$(this).data('branch_address')
+
+                };
 
                 // Isi form dengan data yang akan diedit
-                $('#outletId').val(id);
-                $('#kodeOutlet').val(kode);
-                $('#namaOutlet').val(nama);
-                $('#alamatOutlet').val(alamat);
-                $('#manager_name').val(nama_manager);
+                $('#outletId').val(outletData.id);
+                $('#branch_code').val(outletData.branch_code);
+                $('#branch_name').val(outletData.branch_name);
+                $('#branch_address').val(outletData.branch_address);
 
                 // Set status
                 if (status === 'Active') {
@@ -304,10 +334,11 @@
                 // Ambil data dari form
                 const formData = {
                     id: $('#outletId').val(),
-                    kode_outlet: $('#kodeOutlet').val(),
-                    nama_outlet: $('#namaOutlet').val(),
+                    branch_code: $('#kodeOutlet').val(),
+                    branch_name: $('#branch_name').val(),
                     alamat: $('#alamatOutlet').val(),
                     status: $('input[name="status"]:checked').val()
+
                 };
 
                 // Simulasi penyimpanan data

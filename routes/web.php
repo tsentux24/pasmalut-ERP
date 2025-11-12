@@ -5,10 +5,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\c_companyController;
 use App\Http\Controllers\c_outletController;
+use App\Http\Controllers\DebugController;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/debug',[DebugController::class,'index']);
 
 Route::get('/dashboard', function () {
     return view('dashboard');
