@@ -155,7 +155,7 @@
                                 @endforeach
                                 @else
                                 <tr>
-                                    <td colspan="8">Tidak Ada Data Cabang</td>
+                                    <td colspan="13" align="center">Tidak Ada Data Cabang</td>
                                 </tr>
 
                                  @endif
@@ -213,6 +213,11 @@
 
                             </select>
                             <div class="invalid-feedback">Alamat kelurahan harus diisi</div>
+                        </div>
+                         <div class="mb-3">
+                            <label for="managername" class="form-label required">Nama Manager</label>
+                            <textarea class="form-control" id="managername" name="managername" rows="3" required></textarea>
+                            <div class="invalid-feedback">Nama Manager harus diisi</div>
                         </div>
                          <div class="mb-3">
                             <label for="managername" class="form-label required">Nama Manager</label>

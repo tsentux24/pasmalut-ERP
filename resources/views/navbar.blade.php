@@ -110,8 +110,8 @@
         <div class="menu-section">
             <div class="menu-title">Pengaturan</div>
             <div class="menu-item">
-                <i class="bi bi-gear"></i>
-                <span>Pengaturan Sistem</span>
+                <a href="/system_setting"><i class="bi bi-gear"></i>
+                <span>Pengaturan Sistem</span></a>
             </div>
             <div class="menu-item">
                 <i class="bi bi-person-circle"></i>
